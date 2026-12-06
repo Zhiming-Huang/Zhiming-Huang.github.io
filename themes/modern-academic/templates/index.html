@@ -109,7 +109,12 @@
                             {% endif %}
                             
                             {% if article.position %}
-                            <h2 class="h5 text-muted mb-4 fw-normal">{{ article.position }}</h2>
+                            <h2 class="h5 text-muted mb-4 fw-normal">
+                                {{ article.position }}
+                                {% if article.job_market_note %}
+                                <span class="job-market-note">{{ article.job_market_note }}</span>
+                                {% endif %}
+                            </h2>
                             {% else %}
                             <h2 class="h5 text-muted mb-4 fw-normal">{{ ACADEMIC_TITLE }}, {{ ACADEMIC_POSITION }}</h2>
                             {% endif %}

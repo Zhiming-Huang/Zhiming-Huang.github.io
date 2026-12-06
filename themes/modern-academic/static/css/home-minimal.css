@@ -102,6 +102,11 @@
     margin-bottom: 0 !important;
 }
 
+.home .profile-about-section .job-market-note {
+    color: #a34c4c;
+    font-size: 0.8rem;
+}
+
 .home .profile-about-section .page-content {
     padding: 0 !important;
     border-radius: 0;

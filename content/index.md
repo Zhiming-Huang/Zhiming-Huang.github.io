@@ -6,6 +6,7 @@ Profile_image: profile.jpeg
 Profile_image_caption: Photographed on May 11, 2024, in Victoria BC, Canada - Aurora
 Full_name: Zhiming Huang (黄之鸣)
 Position: Postdoc, University of Washington, WA, USA
+Job_market_note: (on the academic job market)
 Job_title: Postdoc
 Affiliation_name: University of Washington
 Affiliation_city: Seattle
@@ -23,9 +24,6 @@ Linkedin: https://linkedin.com/in/zhiminghuang
 CV: cv.html
 
 ## About
-
-<p class="text-danger">I am currently on the academic job market.</p>
-
 I am a postdoctoral scholar at the Paul G. Allen School of Computer Science & Engineering, University of Washington, advised by [Prof. Jamie Morgenstern](https://jamiemorgenstern.com/).
 I received my PhD in Computer Science from the University of Victoria, advised by [Prof. Jianping Pan](https://webhome.cs.uvic.ca/~pan/).
 
