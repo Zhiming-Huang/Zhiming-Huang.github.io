@@ -20,12 +20,12 @@
 
         @page {
             size: A4;
-            margin: 13mm 15mm 12mm;
+            margin: 16mm 15mm 15mm;
 
             @bottom-center {
-                content: counter(page);
+                content: "Zhiming Huang  |  " counter(page);
                 color: #7b8790;
-                font: 8pt "Helvetica Neue", Helvetica, Arial, sans-serif;
+                font: 8.5pt "Helvetica Neue", Helvetica, Arial, sans-serif;
             }
         }
 
@@ -36,13 +36,13 @@
         body {
             width: 210mm;
             margin: 24px auto;
-            padding: 13mm 15mm 12mm;
+            padding: 16mm 15mm 15mm;
             background: var(--paper);
             box-shadow: 0 12px 36px rgb(25 43 56 / 12%);
             color: var(--ink);
             font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-            font-size: 9.2pt;
-            line-height: 1.34;
+            font-size: 10.5pt;
+            line-height: 1.35;
         }
 
         a {
@@ -55,9 +55,7 @@
         }
 
         header {
-            position: relative;
             margin-bottom: 5.5mm;
-            padding-right: 32mm;
             padding-bottom: 3.5mm;
             border-bottom: 1.5pt solid var(--accent);
         }
@@ -76,28 +74,11 @@
             flex-wrap: wrap;
             gap: 1.2mm 4mm;
             color: var(--muted);
-            font-size: 8.7pt;
+            font-size: 9.5pt;
         }
 
         .contact a {
             color: inherit;
-        }
-
-        .pdf-download {
-            position: absolute;
-            top: 0;
-            right: 0;
-            padding: 1.7mm 2.8mm;
-            border: 1px solid var(--accent);
-            border-radius: 3px;
-            font-size: 8.3pt;
-            font-weight: 600;
-        }
-
-        .pdf-download:hover {
-            background: var(--accent);
-            color: #ffffff;
-            text-decoration: none;
         }
 
         .cv-section {
@@ -111,7 +92,7 @@
         .section-label > h2 {
             margin: 0;
             color: var(--accent);
-            font-size: 8.2pt;
+            font-size: 9pt;
             font-weight: 700;
             letter-spacing: 0.65pt;
             line-height: 1.25;
@@ -144,7 +125,7 @@
 
         time {
             color: var(--muted);
-            font-size: 8.5pt;
+            font-size: 9.5pt;
             white-space: nowrap;
         }
 
@@ -170,7 +151,7 @@
         h3 {
             margin: 0 0 1.6mm;
             color: #243746;
-            font-size: 8.2pt;
+            font-size: 9pt;
             font-weight: 700;
             letter-spacing: 0.45pt;
             text-transform: uppercase;
@@ -190,8 +171,8 @@
 
         ol.publications li {
             display: grid;
-            grid-template-columns: 5.5mm minmax(0, 1fr);
-            gap: 1.2mm;
+            grid-template-columns: 7mm minmax(0, 1fr);
+            gap: 1.5mm;
             margin-bottom: 1.45mm;
             break-inside: avoid;
             text-align: left;
@@ -232,6 +213,7 @@
         .awards dd {
             color: var(--muted);
             font-variant-numeric: tabular-nums;
+            text-align: right;
         }
 
         @media print {
@@ -244,17 +226,22 @@
                 margin: 0;
                 padding: 0;
                 box-shadow: none;
-                line-height: 1.25;
+                line-height: 1.35;
             }
 
-            .publications-section ol.publications li {
-                margin-bottom: 0.4mm;
+            a {
+                color: inherit;
+            }
+
+            .cv-section {
+                break-inside: avoid;
             }
 
             .publications-section {
                 display: block;
                 position: relative;
                 padding-left: 34.5mm;
+                break-inside: auto;
             }
 
             .publications-section .section-label {
@@ -264,13 +251,16 @@
                 width: 29mm;
             }
 
-            .journal-heading {
-                break-before: page;
-                margin-top: 0;
+            .publications-section ol.publications li {
+                margin-bottom: 1.3mm;
             }
 
-            .pdf-download {
-                display: none;
+            .publications-section ~ .cv-section {
+                margin-bottom: 2.5mm;
+            }
+
+            .cv-section:last-child {
+                margin-bottom: 0;
             }
         }
 
@@ -282,16 +272,6 @@
                 padding: 24px 20px;
                 box-shadow: none;
                 overflow-x: hidden;
-            }
-
-            header {
-                padding-right: 0;
-            }
-
-            .pdf-download {
-                position: static;
-                display: inline-block;
-                margin-top: 3mm;
             }
 
             .cv-section {
@@ -330,12 +310,11 @@
             <a href="mailto:zhimingh@cs.washington.edu">zhimingh@cs.washington.edu</a>
             <a href="https://zhiminghuang.me">zhiminghuang.me</a>
         </div>
-        <a class="pdf-download" href="cv_zm.pdf?v=c902dc69" download>Download PDF</a>
     </header>
 
     <main>
         <section class="cv-section">
-            <h2>Employment</h2>
+            <h2>Academic Appointments &amp; Education</h2>
             <div class="section-body">
                 <div class="entry">
                     <div class="entry-heading">
@@ -347,24 +326,18 @@
                         <li>Advisor: Prof. <a href="https://jamiemorgenstern.com/">Jamie Morgenstern</a></li>
                     </ul>
                 </div>
-            </div>
-        </section>
-
-        <section class="cv-section">
-            <h2>Education</h2>
-            <div class="section-body">
                 <div class="entry">
                     <div class="entry-heading">
                         <div><strong>University of Victoria</strong>, BC, Canada</div>
-                        <time>Sep 2018 - Aug 2025</time>
+                        <time>Sep 2018 - Nov 2025</time>
                     </div>
                     <ul class="details">
-                        <li><strong>Ph.D.</strong> in Computer Science (Sep 2020 - Aug 2025)</li>
-                        <li>Advisor: Prof. <a href="https://webhome.cs.uvic.ca/~pan/">Jianping Pan</a></li>
+                        <li><strong>Research Associate</strong> (Sep 2025 - Nov 2025)</li>
+                        <li><strong>Ph.D.</strong> in Computer Science (Aug 2020 - Aug 2025)</li>
                         <li>Dissertation: <a href="https://zhiminghuang.me/files/Huang_Zhiming_PhD_2025.pdf">Swap-Regret-Minimizing Bandits for Distributed Network Optimization</a></li>
                         <li><strong>M.Sc.</strong> in Computer Science (Sep 2018 - Aug 2020)</li>
-                        <li>Advisor: Prof. <a href="https://webhome.cs.uvic.ca/~pan/">Jianping Pan</a></li>
                         <li>Thesis: <a href="https://hdl.handle.net/1828/12095">Thompson sampling-based online decision making in network routing</a></li>
+                        <li>Advisor: Prof. <a href="https://webhome.cs.uvic.ca/~pan/">Jianping Pan</a></li>
                     </ul>
                 </div>
                 <div class="entry">
@@ -382,14 +355,14 @@
         <section class="cv-section">
             <h2>Research Interests</h2>
             <div class="section-body">
-                Online learning, game-theoretic learning, and trustworthy AI, with a focus on sequential decision-making and reliable prediction under limited feedback.
+                My research focuses on online learning for reliable prediction and decision-making. I develop adaptive calibration methods and use bandit learning and game theory to study control and resource allocation in communication networks.
             </div>
         </section>
 
         <section class="cv-section publications-section">
             <div class="section-label">
                 <h2>Publications</h2>
-                <p style="margin: 2mm 0 0; color: var(--muted); font-size: 8.2pt;">(&alpha;-&beta;) denotes alphabetical author order.</p>
+                <p style="margin: 2mm 0 0; color: var(--muted); font-size: 9pt;">(&alpha;-&beta;) denotes alphabetical author order.</p>
             </div>
             <div class="section-body">
                 <h3>Preprints</h3>
@@ -398,33 +371,36 @@
                 </ol>
                 <h3>Conference Publications</h3>
                 <ol class="publications">
-                    <li><span><strong>Z. Huang</strong>, J. Morgenstern, A. Roth and C. J. Zhang (&alpha;-&beta;), Instance-Adaptive Online Multicalibration, <span class="venue">Advances in Neural Information Processing Systems (NeurIPS 2026)</span>, accepted.</span></li>
+                    <li><span><strong>Z. Huang</strong>, J. Morgenstern, A. Roth and C. J. Zhang (&alpha;-&beta;), Instance-Adaptive Online Multicalibration, <span class="venue">Advances in Neural Information Processing Systems (NeurIPS 2026)</span>.</span></li>
                     <li><span><strong>Z. Huang</strong>, B. Hu and J. Pan, Bridging the Regret Gap in Combinatorial Thompson Sampling: Worst-Case Guarantees and Algorithmic Refinement, <span class="venue">IEEE International Conference on Computer Communications (INFOCOM)</span>, May 2026.</span></li>
                     <li><span>Q. Zhang, <strong>Z. Huang</strong>, J. Zhao, A. Ahangarpour and J. Pan, Faster Exploration and Exploitation for Communication Environment Awareness in Starlink, <span class="venue">IEEE International Conference on Computer Communications (INFOCOM)</span>, May 2026.</span></li>
                     <li><span><strong>Z. Huang</strong> and J. Pan, Faster Convergence for Unknown-game Bandits, <span class="venue">IEEE International Conference on Computer Communications (INFOCOM)</span>, May 2025.</span></li>
                     <li><span><strong>Z. Huang</strong> and J. Pan, Adversarial Semi-Bandits with Moving Arms, <span class="venue">IEEE International Conference on Computer Communications (INFOCOM)</span>, May 2025.</span></li>
                     <li><span>B. Hu, <strong>Z. Huang</strong>, T. H. Zhang, M. L&eacute;cuyer and N. Hegde, Connecting Thompson Sampling and UCB: Towards More Efficient Trade-offs Between Privacy and Regret, <span class="venue">International Conference on Machine Learning (ICML)</span>, Jul 2025.</span></li>
                     <li><span>Q. Zhang, <strong>Z. Huang</strong>, J. Zhao, and J. Pan, A Congestion Control Test Suite for Real-Time Communication, <span class="venue">ACM Multimedia Systems Conference (MMSys)</span>, Apr 2025.</span></li>
-                    <li><span><strong>Z. Huang</strong>, B. Hu, and J. Pan, Gaussian Randomized Exploration for Semi-bandits with Sleeping Arms, <span class="venue">NeurIPS 2024 Workshop on Bayesian Decision-making and Uncertainty</span>, Dec 2024.</span></li>
                     <li><span>F. Amri, <strong>Z. Huang</strong>, K. Liu, and J. Pan, Energy-aware Inter-data Center VM Migration over Elastic Optical Networks, <span class="venue">IEEE International Conference on Communication (Globecom)</span>, Dec 2023.</span></li>
                     <li><span><strong>Z. Huang</strong> and J. Pan, A Near-optimal High-probability Swap-Regret Upper Bound for Multi-agent Bandits in Unknown General-sum Games, <span class="venue">Uncertainty of Artificial Intelligence (UAI)</span>, Aug 2023.</span></li>
-                    <li><span><strong>Z. Huang</strong>, K. Liu and J. Pan, End-to-end Congestion Control as Learning for Unknown Games, <span class="venue">IEEE International Conference on Distributed Computing Systems (ICDCS)</span>, Jul 2023.</span></li>
-                    <li><span><strong>Z. Huang</strong>, B. Hu, and J. Pan, Poster: Multi-agent Combinatorial Bandits with Moving Arms, <span class="venue">IEEE International Conference on Distributed Computing Systems (ICDCS)</span>, Jul 2021.</span></li>
+                    <li><span><strong>Z. Huang</strong>, K. Liu and J. Pan, End-to-End Congestion Control as Learning for Unknown Games with Bandit Feedback, <span class="venue">IEEE International Conference on Distributed Computing Systems (ICDCS)</span>, Jul 2023.</span></li>
                     <li><span>B. Hu, Y. Chen, <strong>Z. Huang</strong>, N. Mehta, and J. Pan, Intelligent Caching Algorithms in Heterogeneous Wireless Networks with Uncertainty, <span class="venue">IEEE International Conference on Distributed Computing Systems (ICDCS)</span>, Jul 2019.</span></li>
                     <li><span>R. Liu, J. Song, <strong>Z. Huang</strong>, and J. Pan, EQRC: An Enhanced QR Code-based Secure E-coupon Transaction Framework, <span class="venue">IEEE International Conference on Communication (ICC)</span>, May 2019.</span></li>
                 </ol>
 
                 <h3 class="journal-heading">Journal Publications</h3>
                 <ol class="publications">
+                    <li><span><strong>Z. Huang</strong> and J. Pan, Game-theoretic Bandits for Network Optimization with High-probability Swap-regret Upper Bounds, <span class="venue">IEEE/ACM Transactions on Networking (TON)</span>, vol. 32, no. 6, pp. 4855-4870, Dec 2024.</span></li>
                     <li><span>W. Yang, L. Cai, S. Shu, A. Sepahi, <strong>Z. Huang</strong> and J. Pan, QoS-driven Contextual MAB for MPQUIC Supporting Video Streaming in Mobile Networks, <span class="venue">IEEE Transactions on Mobile Computing (TMC)</span>, Nov 2024.</span></li>
-                    <li><span><strong>Z. Huang</strong> and J. Pan, Game-theoretic Bandits for Network Optimization with High-probability Swap-regret Upper Bounds, <span class="venue">IEEE/ACM Transactions on Networking (TON)</span>, Jul 2024.</span></li>
-                    <li><span>B. Hu, <strong>Z. Huang</strong>, N. Mehta, and N. Hegde, Near-Optimal Algorithms for Differentially Private Online Learning in a Stochastic Environment, <span class="venue">arXiv</span>, Jul 2024.</span></li>
                     <li><span>K. Liu, J. Wang, <strong>Z. Huang</strong>, and J. Pan, Sampling-Based Multi-Job Placement for Heterogeneous Deep Learning Clusters, <span class="venue">IEEE Transactions on Parallel and Distributed Systems (TPDS)</span>, Apr 2024.</span></li>
                     <li><span><strong>Z. Huang</strong> and J. Pan, Distributed Learning of Unknown Games for HetNet Selection, <span class="venue">IEEE Transactions on Network Science and Engineering (TNSE)</span>, Jan 2024.</span></li>
                     <li><span><strong>Z. Huang</strong>, Y. Xu, and J. Pan, TSOR: Thompson Sampling-based Opportunistic Routing, <span class="venue">IEEE Transactions on Wireless Communications (TWC)</span>, vol. 20, no. 11, pp. 7272-7285, May 2021.</span></li>
                     <li><span><strong>Z. Huang</strong>, B. Hu, and J. Pan, Caching by User Preference with Delayed Feedback for Heterogeneous Cellular Networks, <span class="venue">IEEE Transactions on Wireless Communications (TWC)</span>, vol. 20, no. 3, pp. 1655-1667, Mar 2021.</span></li>
                     <li><span>R. Liu, J. Song, <strong>Z. Huang</strong>, and J. Pan, EQRC: A Secure QR Code-based E-coupon Framework Supporting Online and Offline Transactions, <span class="venue">Journal of Computer Security (JCS)</span>, vol. 28, no. 5, pp. 577-605, Sep 2020.</span></li>
                     <li><span><strong>Z. Huang</strong>, R. Zhang, J. Pan, Y. Jiang, and D. Zhai, A Framework of Multipath Clustering based on Space Transformed Fuzzy c-Means and Data Fusion for Radio Channel Modeling, <span class="venue">IEEE Transactions on Vehicular Technology (TVT)</span>, vol. 69, no. 1, pp. 4-15, Jan 2019.</span></li>
+                </ol>
+
+                <h3>Workshop Papers and Posters</h3>
+                <ol class="publications">
+                    <li><span><strong>Z. Huang</strong>, B. Hu, and J. Pan, Gaussian Randomized Exploration for Semi-bandits with Sleeping Arms, <span class="venue">NeurIPS 2024 Workshop on Bayesian Decision-making and Uncertainty</span>, Dec 2024.</span></li>
+                    <li><span><strong>Z. Huang</strong>, B. Hu, and J. Pan, Poster: Multi-agent Combinatorial Bandits with Moving Arms, <span class="venue">IEEE International Conference on Distributed Computing Systems (ICDCS)</span>, Jul 2021.</span></li>
                 </ol>
             </div>
         </section>
@@ -460,42 +436,90 @@
         </section>
 
         <section class="cv-section compact">
-            <h2>Professional Activities</h2>
+            <h2>Research Mentoring</h2>
             <div class="section-body">
                 <div class="entry">
-                    <h3>Program Committee</h3>
+                    <strong>Research mentor</strong> to three undergraduate students, one master's student, and three junior Ph.D. students.
                     <ul class="details">
-                        <li>Shadow TPC member for ACM CoNEXT 2025</li>
-                    </ul>
-                </div>
-                <div class="entry">
-                    <h3>Reviewer</h3>
-                    <ul class="details">
-                        <li>IEEE Transactions on Wireless Communications</li>
-                        <li>IEEE Transactions on Intelligent Transportation Systems</li>
-                        <li>IEEE Transactions on Artificial Intelligence</li>
-                        <li>IEEE Transactions on Signal Processing</li>
+                        <li>Guidance on problem formulation, proofs, experiments, and research writing.</li>
                     </ul>
                 </div>
             </div>
         </section>
 
+        <section class="cv-section compact">
+            <h2>Selected Research Talks</h2>
+            <div class="section-body">
+                <div class="entry">
+                    <div class="entry-heading">
+                        <strong>Calibrated Predictions for Reliable Decision-Making</strong>
+                        <time datetime="2026-11-11">Nov 11, 2026</time>
+                    </div>
+                    <div>IEEE MWN Workshop on 6G for Ubiquitous Intelligence, University of Victoria</div>
+                </div>
+                <div class="entry">
+                    <div class="entry-heading">
+                        <strong>From Approachability to Adaptive Calibration</strong>
+                        <time datetime="2026-10-02">Oct 2, 2026</time>
+                    </div>
+                    <div>IFDS Weekly Seminar, University of Washington</div>
+                </div>
+                <div class="entry">
+                    <div class="entry-heading">
+                        <strong>Bridging the Regret Gap in Combinatorial Thompson Sampling: Worst-Case Guarantees and Algorithmic Refinement</strong>
+                        <time datetime="2026-05-19">May 19, 2026</time>
+                    </div>
+                    <div>IEEE INFOCOM, Tokyo, Japan</div>
+                </div>
+                <div class="entry">
+                    <div class="entry-heading">
+                        <div>
+                            <strong>Faster Convergence for Unknown-Game Bandits</strong><br>
+                            <strong>Adversarial Semi-Bandits with Moving Arms</strong>
+                        </div>
+                        <time datetime="2025-05">May 2025</time>
+                    </div>
+                    <div>IEEE INFOCOM, London, UK</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cv-section compact">
+            <h2>Professional Service</h2>
+            <div class="section-body">
+                <div class="entry">
+                    <div class="entry-heading">
+                        <span><strong>Shadow TPC Member:</strong> ACM CoNEXT</span>
+                        <time>2025</time>
+                    </div>
+                </div>
+                <div class="entry">
+                    <div class="entry-heading">
+                        <span><strong>IEEE Day Ambassador:</strong> IEEE Region 7 (Canada)</span>
+                        <time>2021</time>
+                    </div>
+                </div>
+                <div class="entry">
+                    <strong>Journal Reviewer:</strong> IEEE Transactions on Wireless Communications, IEEE Transactions on Intelligent Transportation Systems, IEEE Transactions on Artificial Intelligence, and IEEE Transactions on Signal Processing.
+                </div>
+            </div>
+        </section>
+
         <section class="cv-section">
-            <h2>Awards &amp; Scholarships</h2>
+            <h2>Funding &amp; Awards</h2>
             <div class="section-body">
                 <dl class="awards">
-                    <dt>Canada NSERC Postdoctoral Fellowship</dt><dd>2025</dd>
-                    <dt>IEEE INFOCOM 2025 Travel Award</dt><dd>2025</dd>
+                    <dt>NSERC Postdoctoral Fellowship</dt><dd>2025</dd>
+                    <dt>President's Fellowship in Research-Enriched Teaching, University of Victoria</dt><dd>2023</dd>
+                    <dt>Best Poster Award, IEEE ICDCS</dt><dd>2021</dd>
                     <dt>British Columbia Graduate Scholarship</dt><dd>2024</dd>
-                    <dt>UVic President's Fellowship in Research-enriched Teaching</dt><dd>2023</dd>
-                    <dt>ICDCS 2023 Travel Award</dt><dd>2023</dd>
-                    <dt>UAI 2023 Scholarships</dt><dd>2023</dd>
                     <dt>Melva J. Hanson Graduate Scholarship</dt><dd>2022</dd>
-                    <dt>IEEE ICDCS 2021 Best Poster Award</dt><dd>2021</dd>
                     <dt>Howard E. Petch Research Scholarship</dt><dd>2020</dd>
+                    <dt>Conference Travel Support, IEEE INFOCOM, IEEE ICDCS, and UAI</dt><dd>2025, 2023</dd>
                 </dl>
             </div>
         </section>
+
     </main>
 </body>
 </html>
