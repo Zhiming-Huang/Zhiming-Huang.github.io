@@ -23,6 +23,9 @@ Linkedin: https://linkedin.com/in/zhiminghuang
 CV: cv.html
 
 ## About
+
+<p class="text-danger">I am currently on the academic job market.</p>
+
 I am a postdoctoral scholar at the Paul G. Allen School of Computer Science & Engineering, University of Washington, advised by [Prof. Jamie Morgenstern](https://jamiemorgenstern.com/).
 I received my PhD in Computer Science from the University of Victoria, advised by [Prof. Jianping Pan](https://webhome.cs.uvic.ca/~pan/).
 
