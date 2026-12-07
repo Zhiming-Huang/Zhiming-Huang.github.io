@@ -1,7 +1,7 @@
 Title: Recent Activity
 Date: 2024-01-01
 Category: Recent Activity
-- <time datetime="2026-11">2026.11</time> I gave a talk at the [IEEE MWN Workshop on 6G for Ubiquitous Intelligence](https://events.vtools.ieee.org/m/580857) at the University of Victoria.
+- <time datetime="2026-11">2026.11</time> I gave a talk at the [IEEE MWN Workshop on 6G for Ubiquitous Intelligence](https://events.vtools.ieee.org/m/580857).
 - <time datetime="2026-10">2026.10</time> Check out our new preprint on [instance-adaptive online multiclass multicalibration](https://arxiv.org/abs/2610.15954): our algorithm adapts to low-dimensional structure in the outcome means, without knowing the subspace or its dimension in advance. Joint with [Jamie Morgenstern](https://jamiemorgenstern.com/), [Aaron Roth](https://www.cis.upenn.edu/~aaroth/), and [Claire Jie Zhang](https://sites.google.com/view/claire-zhang).
 - <time datetime="2026-09">2026.09</time> [Instance-Adaptive Online Multicalibration](https://arxiv.org/abs/2605.09273) has been accepted to **NeurIPS 2026**.
 - <time datetime="2026-05">2026.05</time> Check out our latest results on [instance-adaptive online multicalibration](https://arxiv.org/abs/2605.09273): our algorithm adapts to easy instances and obtains better rates while remaining worst-case minimax optimal. Joint with [Jamie Morgenstern](https://jamiemorgenstern.com/), [Aaron Roth](https://www.cis.upenn.edu/~aaroth/), and [Claire Jie Zhang](https://sites.google.com/view/claire-zhang).

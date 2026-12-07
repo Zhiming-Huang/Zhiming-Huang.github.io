@@ -23,7 +23,7 @@ Linkedin: https://linkedin.com/in/zhiminghuang
 CV: cv.html
 
 ## About
-<span class="job-market-note">(On the job market)</span> I am a postdoctoral scholar at the Paul G. Allen School of Computer Science & Engineering, University of Washington, advised by [Prof. Jamie Morgenstern](https://jamiemorgenstern.com/).
-I received my PhD in Computer Science from the University of Victoria, advised by [Prof. Jianping Pan](https://webhome.cs.uvic.ca/~pan/).
+I am a postdoctoral scholar at the Paul G. Allen School of Computer Science & Engineering, University of Washington, advised by [Prof. Jamie Morgenstern](https://jamiemorgenstern.com/).
+I received my PhD in Computer Science from the University of Victoria, advised by [Prof. Jianping Pan](https://webhome.cs.uvic.ca/~pan/). <span class="job-market-note">(I’m currently on the job market and open to research positions.)</span>
 
 My research develops and analyzes learning algorithms for sequential decision-making under limited feedback, drawing on tools from online learning, optimization, and algorithmic game theory.
