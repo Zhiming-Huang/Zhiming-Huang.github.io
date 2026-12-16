@@ -92,13 +92,12 @@
                         <div class="col-lg-5 text-center mb-4 mb-lg-0">
                             {% if article.profile_image %}
                             <div class="mb-4">
-                                <img src="{{ SITEURL }}/images/{{ article.profile_image }}" 
-                                     alt="{{ article.full_name or AUTHOR }}" 
-                                     class="profile-image rounded-circle shadow-lg mx-auto d-block"
-                                     style="width: 280px; height: 280px; object-fit: cover; border: 4px solid #ffffff; cursor: pointer;"
-                                     data-bs-toggle="modal" 
-                                     data-bs-target="#profileImageModal"
-                                     title="Click to view full image">
+                                <img src="{{ SITEURL }}/images/{{ article.profile_image }}"
+                                     alt="{{ article.full_name or AUTHOR }}"
+                                     {% if article.profile_image_alternate %}
+                                     data-alternate-src="{{ SITEURL }}/images/{{ article.profile_image_alternate|e }}"
+                                     {% endif %}
+                                     class="profile-image rounded-circle d-block">
                             </div>
                             {% endif %}
                             
@@ -185,13 +184,9 @@
                     <div class="row align-items-start">
                         <div class="col-lg-5 text-center mb-4 mb-lg-0">
                             <div class="mb-4">
-                                <img src="{{ SITEURL }}/images/{{ DEFAULT_PROFILE_IMAGE }}" 
-                                     alt="{{ AUTHOR }}" 
-                                     class="profile-image rounded-circle shadow-lg mx-auto d-block"
-                                     style="width: 280px; height: 280px; object-fit: cover; border: 4px solid #ffffff; cursor: pointer;"
-                                     data-bs-toggle="modal" 
-                                     data-bs-target="#fallbackImageModal"
-                                     title="Click to view full image">
+                                <img src="{{ SITEURL }}/images/{{ DEFAULT_PROFILE_IMAGE }}"
+                                     alt="{{ AUTHOR }}"
+                                     class="profile-image rounded-circle d-block">
                             </div>
                             <h1 class="h3 fw-bold mb-2">{{ AUTHOR }}</h1>
                             <h2 class="h5 text-muted mb-4 fw-normal">{{ ACADEMIC_TITLE }}, {{ ACADEMIC_POSITION }}</h2>
@@ -240,151 +235,39 @@
     {% endfor %}
 
     <!-- Recent Publications Section -->
-    <section class="py-2 recent-publications-section" id="recentPublicationsSection" hidden>
+    {% if RECENT_PUBLICATIONS %}
+    <section class="py-2 recent-publications-section" id="recentPublicationsSection">
         <div class="row justify-content-center">
             <div class="col-lg-12 col-xl-10">
                 <div class="d-flex justify-content-between align-items-center mb-2 recent-publications-header">
                     <h2 class="h3 fw-semibold text-primary mb-0">Recent Publications</h2>
-                    <a class="btn btn-outline-primary btn-sm" href="/pages/publications.html">
+                    <a class="btn btn-outline-primary btn-sm" href="{{ SITEURL }}/pages/publications.html">
                         View All
                         <i class="bi bi-arrow-right ms-1"></i>
                     </a>
                 </div>
-                <div class="recent-publications-list" id="recentPublicationsList" aria-live="polite"></div>
+                <div class="recent-publications-list" id="recentPublicationsList">
+                    {% for pub in RECENT_PUBLICATIONS %}
+                    <article class="recent-publication-item">
+                        <h3 class="recent-publication-title">{{ pub.title|e }}</h3>
+                        {% if pub.meta %}
+                        <p class="recent-publication-meta">{{ pub.meta|e }}</p>
+                        {% endif %}
+                        {% if pub.links %}
+                        <div class="recent-publication-links">
+                            {% for link in pub.links %}
+                            <a class="recent-publication-link" href="{{ link.url|e }}" target="_blank" rel="noopener">{{ (link.text or 'Link')|e }}</a>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </article>
+                    {% endfor %}
+                </div>
             </div>
         </div>
     </section>
-
-    <script>
-    (function() {
-        const section = document.getElementById('recentPublicationsSection');
-        const list = document.getElementById('recentPublicationsList');
-
-        if (!section || !list) return;
-
-        const dataUrl = new URL('/theme/data/publications.json', window.location.href);
-        dataUrl.searchParams.set('v', Date.now().toString());
-        const hiddenStatuses = new Set(['In Progress', 'Under Review', 'Major Revision', 'Minor Revision']);
-
-        function formatPublicationDate(dateStr) {
-            if (!dateStr) return '';
-            const [year, month] = dateStr.split('-');
-            const names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-            const monthName = names[Number(month) - 1];
-            return monthName ? `${monthName} ${year}` : year;
-        }
-
-        function resolvePublicationUrl(url) {
-            if (!url) return '';
-            if (/^(https?:|mailto:)/.test(url)) return url;
-            if (url.startsWith('/')) return new URL(url, window.location.href).toString();
-            if (!url.includes('/')) return new URL(`/files/${url}`, window.location.href).toString();
-            return new URL(`/${url.replace(/^\.?\//, '')}`, window.location.href).toString();
-        }
-
-        function renderPublication(pub) {
-            const item = document.createElement('article');
-            item.className = 'recent-publication-item';
-
-            const title = document.createElement('h3');
-            title.className = 'recent-publication-title';
-            title.textContent = pub.title || 'Untitled publication';
-            item.appendChild(title);
-
-            const metaParts = [pub.venue_short || pub.venue, formatPublicationDate(pub.date), pub.status].filter(Boolean);
-            if (metaParts.length) {
-                const meta = document.createElement('p');
-                meta.className = 'recent-publication-meta';
-                meta.textContent = metaParts.join(' · ');
-                item.appendChild(meta);
-            }
-
-            const links = Array.isArray(pub.links) ? pub.links.slice(0, 2) : [];
-            if (links.length) {
-                const linkWrap = document.createElement('div');
-                linkWrap.className = 'recent-publication-links';
-
-                links.forEach((link) => {
-                    const anchor = document.createElement('a');
-                    anchor.className = 'recent-publication-link';
-                    anchor.href = resolvePublicationUrl(link.url);
-                    anchor.target = '_blank';
-                    anchor.rel = 'noopener';
-                    anchor.textContent = link.text || 'Link';
-                    linkWrap.appendChild(anchor);
-                });
-
-                item.appendChild(linkWrap);
-            }
-
-            return item;
-        }
-
-        fetch(dataUrl)
-            .then((response) => {
-                if (!response.ok) throw new Error('Unable to load publications');
-                return response.json();
-            })
-            .then((publications) => {
-                const recent = publications
-                    .filter((pub) => !hiddenStatuses.has(pub.status))
-                    .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0))
-                    .slice(0, 3);
-
-                if (!recent.length) return;
-                recent.forEach((pub) => list.appendChild(renderPublication(pub)));
-                section.hidden = false;
-            })
-            .catch(() => {
-                section.hidden = true;
-            });
-    })();
-    </script>
-
-    <!-- Profile Image Modal -->
-    {% if articles %}
-        {% set article = articles[0] %}
-        {% if article.profile_image %}
-        <div class="modal fade" id="profileImageModal" tabindex="-1" aria-labelledby="profileImageModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header border-0">
-                        <h5 class="modal-title" id="profileImageModalLabel">{{ article.full_name or AUTHOR }}</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body text-center p-4">
-                        <img src="{{ SITEURL }}/images/{{ article.profile_image }}" 
-                             alt="{{ article.full_name or AUTHOR }}" 
-                             class="img-fluid rounded shadow-sm"
-                             style="max-height: 70vh; width: auto;">
-                        {% if article.profile_image_caption %}
-                        <p class="mt-3 text-muted fst-italic mb-0">{{ article.profile_image_caption }}</p>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-        </div>
-        {% endif %}
-    {% else %}
-        <!-- Fallback Modal -->
-        <div class="modal fade" id="fallbackImageModal" tabindex="-1" aria-labelledby="fallbackImageModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-header border-0">
-                        <h5 class="modal-title" id="fallbackImageModalLabel">{{ AUTHOR }}</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body text-center p-4">
-                        <img src="{{ SITEURL }}/images/{{ DEFAULT_PROFILE_IMAGE }}" 
-                             alt="{{ AUTHOR }}" 
-                             class="img-fluid rounded shadow-sm"
-                             style="max-height: 70vh; width: auto;">
-                    </div>
-                </div>
-            </div>
-        </div>
     {% endif %}
-    
+
     </div>
 </div>
 {% endblock %}

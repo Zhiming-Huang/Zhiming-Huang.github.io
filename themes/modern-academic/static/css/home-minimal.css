@@ -75,16 +75,31 @@
 }
 
 .home .profile-image {
-    width: 180px !important;
-    height: 180px !important;
+    --avatar-size: 180px;
+    width: var(--avatar-size) !important;
+    height: var(--avatar-size) !important;
+    object-fit: cover;
     margin: 0 !important;
     border: 0 !important;
     box-shadow: none !important;
     filter: none;
 }
 
-.home .profile-image:hover {
-    transform: none;
+.home .profile-image[src$="/profile-with-dog.jpeg"] {
+    /* Keep the portrait proportional and extend just the outer edges of the photo. */
+    --left-edge: calc(var(--avatar-size) * 0.14);
+    --right-edge: calc(var(--avatar-size) * 0.06);
+    --photo-height: calc((var(--avatar-size) - var(--left-edge) - var(--right-edge)) * 1182 / 666);
+    --focus-y: 61%;
+    --portrait: url("../../images/profile-with-dog.jpeg");
+    padding-left: var(--left-edge);
+    border-right: var(--right-edge) solid transparent !important;
+    border-radius: 0 !important;
+    clip-path: circle(50%);
+    object-position: center var(--focus-y);
+    background: var(--portrait) left var(--focus-y) no-repeat padding-box,
+                var(--portrait) right var(--focus-y) no-repeat border-box;
+    background-size: 350% var(--photo-height);
 }
 
 .home .profile-about-section h1 {
@@ -332,8 +347,7 @@
     }
 
     .home .profile-image {
-        width: 100px !important;
-        height: 100px !important;
+        --avatar-size: 100px;
     }
 
     .home .profile-about-section h1 {

@@ -5,14 +5,49 @@ Uses Pelican's content processing signals to automatically sync publications
 whenever publications.md is processed by Pelican.
 """
 
-import os
-import yaml
 import json
+from datetime import datetime
 from pathlib import Path
+
+import yaml
 from pelican import signals
 
-# Track the last modification time to avoid redundant syncs
-_last_sync_mtime = {}
+
+def _publication_url(url):
+    if url.startswith(('https://', 'http://', 'mailto:')):
+        return url
+    if '/' not in url:
+        return f'/files/{url}'
+    return '/' + url.removeprefix('./').lstrip('/')
+
+
+def add_recent_publications(generator):
+    """Render the homepage from the same data as the full publications page."""
+    publications = generator.settings.get('PUBLICATIONS', [])
+    hidden = {'In Progress', 'Under Review', 'Major Revision', 'Minor Revision'}
+    visible = (pub for pub in publications if pub.get('status') not in hidden)
+    # YYYY-MM sorts chronologically. Keep source order when two papers share a month.
+    latest = sorted(visible, key=lambda pub: pub.get('date') or '', reverse=True)[:3]
+
+    recent = []
+    for pub in latest:
+        date = pub.get('date') or ''
+        if date:
+            try:
+                date = datetime.strptime(date, '%Y-%m').strftime('%b %Y')
+            except ValueError:
+                date = date.split('-')[0]
+        meta = [pub.get('venue_short') or pub.get('venue'), date]
+        recent.append({
+            'title': pub.get('title') or 'Untitled publication',
+            'meta': ' · '.join(filter(None, meta)),
+            'links': [
+                {**link, 'url': _publication_url(link['url'])}
+                for link in (pub.get('links') or [])[:2] if link.get('url')
+            ],
+        })
+    generator.context['RECENT_PUBLICATIONS'] = recent
+
 
 def sync_publications(pelican_settings):
     """Sync publications from MD to JSON"""
@@ -29,7 +64,7 @@ def sync_publications(pelican_settings):
         
         # Check if file has been modified since last sync
         current_mtime = md_path.stat().st_mtime
-        if _last_sync_mtime.get('publications') == current_mtime:
+        if pelican_settings.get('_publications_mtime') == current_mtime:
             return True  # Already synced this version
         
         with open(md_path, 'r', encoding='utf-8') as f:
@@ -70,8 +105,9 @@ def sync_publications(pelican_settings):
         with open(json_path, 'w', encoding='utf-8') as f:
             json.dump(publications, f, indent=2, ensure_ascii=False)
         
-        # Update last sync time
-        _last_sync_mtime['publications'] = current_mtime
+        # Keep both the data and the cache key local to this Pelican instance.
+        pelican_settings['PUBLICATIONS'] = publications
+        pelican_settings['_publications_mtime'] = current_mtime
         
         print(f"✅ Synced {len(publications)} publications")
         return True
@@ -97,3 +133,4 @@ def register():
     """Register the plugin with Pelican"""
     signals.initialized.connect(on_pelican_init)
     signals.content_object_init.connect(on_content_object_init)
+    signals.page_generator_finalized.connect(add_recent_publications)

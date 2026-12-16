@@ -231,37 +231,6 @@ h1, h2, h3, h4, h5, h6,
     top: 6px;
 }
 
-/* Profile image styling */
-.profile-image {
-    transition: all 0.3s ease;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-}
-
-.profile-image:hover {
-    transform: scale(1.05);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
-}
-
-/* Profile image modal styling */
-.modal-content {
-    border: none;
-    border-radius: 15px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-}
-
-.modal-header {
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    border-radius: 15px 15px 0 0;
-}
-
-.modal-body img {
-    transition: all 0.3s ease;
-}
-
-.modal-body img:hover {
-    transform: scale(1.02);
-}
-
 /* News section styling */
 .news-section {
     margin: 2rem 0;
@@ -1077,8 +1046,7 @@ footer a:hover {
 .navbar,
 .profile-about-section .page-content,
 .card,
-.search-overlay,
-.modal-content {
+.search-overlay {
     background: #ffffff !important;
     border: 0 !important;
     border-radius: 8px;

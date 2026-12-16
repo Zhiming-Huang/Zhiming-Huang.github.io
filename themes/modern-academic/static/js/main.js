@@ -182,7 +182,33 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // News toggle functionality
     initializeNewsToggle();
+    initializeProfileImageRotation();
 });
+
+function initializeProfileImageRotation() {
+    const image = document.querySelector('.profile-image[data-alternate-src]');
+    if (!image) return;
+
+    let useAlternate = true;
+    try {
+        useAlternate = window.sessionStorage.getItem('homepage-profile-image') !== 'alternate';
+    } catch {
+        // Show the alternate photo if the browser blocks session storage.
+    }
+
+    const nextSrc = useAlternate ? image.dataset.alternateSrc : image.getAttribute('src');
+    const preload = new Image();
+    preload.onload = function() {
+        image.src = nextSrc;
+
+        try {
+            window.sessionStorage.setItem('homepage-profile-image', useAlternate ? 'alternate' : 'original');
+        } catch {
+            // The photo can still be displayed when saving the selection is blocked.
+        }
+    };
+    preload.src = nextSrc;
+}
 
 // News section functionality
 function initializeNewsToggle() {

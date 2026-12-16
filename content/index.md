@@ -3,6 +3,7 @@ Date: 2024-01-01
 Category: Home
 Template: index
 Profile_image: profile.jpeg
+Profile_image_alternate: profile-with-dog.jpeg
 Profile_image_caption: Photographed on May 11, 2024, in Victoria BC, Canada - Aurora
 Full_name: Zhiming Huang (黄之鸣)
 Position: Postdoc, University of Washington, WA, USA
