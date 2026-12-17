@@ -211,6 +211,7 @@ function renderPublications(publications) {
 function createPublicationCard(pub, index) {
     const card = document.createElement('div');
     card.className = `publication-card ${pub.type} ${getStatusClass(pub.status)}`;
+    const statusLabel = pub.status === 'Accepted' ? '' : ` · <span class="publication-status">${pub.status}</span>`;
     const awardBadge = pub.award ? ` · <span class="publication-award"><i class="bi bi-trophy me-1" aria-hidden="true"></i>${pub.award}</span>` : '';
     
     card.innerHTML = `
@@ -219,7 +220,7 @@ function createPublicationCard(pub, index) {
             ${processMarkdown(pub.authors)}${pub.author_note ? ` <span class="publication-author-note">${pub.author_note}</span>` : ''}
         </p>
         <p class="publication-meta">
-            ${pub.venue} · ${formatDate(pub.date)} · <span class="publication-status">${pub.status}</span>${awardBadge}
+            ${pub.venue} · ${formatDate(pub.date)}${statusLabel}${awardBadge}
         </p>
         ${pub.links && pub.links.length > 0 ? `
             <div class="publication-links">
