@@ -30,7 +30,7 @@
                                 <button type="button" class="btn btn-outline-primary active" id="filter-all">All</button>
                                 <button type="button" class="btn btn-outline-primary" id="filter-journal">Journal</button>
                                 <button type="button" class="btn btn-outline-primary" id="filter-conference">Conference</button>
-                                <button type="button" class="btn btn-outline-primary" id="filter-preprint">Preprint</button>
+                                <button type="button" class="btn btn-outline-primary" id="filter-preprint" hidden>Preprint</button>
                                 <!-- Search Toggle Button -->
                                 <button type="button" class="btn btn-outline-secondary" id="search-toggle" title="Search publications" aria-label="Search publications">
                                     <i class="bi bi-search" aria-hidden="true"></i>
@@ -151,7 +151,9 @@ document.addEventListener('DOMContentLoaded', async function() {
             currentFilter = 'conference';
             filterPublications(publications, 'conference', currentSearchTerm);
         });
-        document.getElementById('filter-preprint').addEventListener('click', () => {
+        const preprintButton = document.getElementById('filter-preprint');
+        preprintButton.hidden = !publications.some(pub => pub.status === 'Preprint');
+        preprintButton.addEventListener('click', () => {
             currentFilter = 'preprint';
             filterPublications(publications, 'preprint', currentSearchTerm);
         });
